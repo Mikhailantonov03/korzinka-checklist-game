@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Соберите продукты по списку и уложитесь в бюджет.">
+  <meta name="theme-color" content="#f7f6f0">
+  <title>Корзинка - Чек-лист</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">▦</span>Корзинка<span class="brand-dot">.</span></a>
+      <nav aria-label="Об игре">
+        <button id="rules-open" class="quiet" type="button">Как играть</button>
+        <button id="records-open" class="outline" type="button"><span aria-hidden="true">✦</span> Рекорды</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <span class="hero-label"><span aria-hidden="true">✦</span> МИНИ-ИГРА</span>
+        <h1 id="title">Чек-лист<span>.</span></h1>
+        <p>Соберите корзину по списку и уложитесь в бюджет. Чем больше сэкономите, тем выше счёт.</p>
+      </div>
+      <div class="hero-picture" aria-hidden="true"><span>✦</span><span>✧</span><span class="hero-fallback">🧺</span></div>
+    </section>
+
+    <div class="board">
+      <section class="shelf" aria-labelledby="mission-title">
+        <div class="mission-head">
+          <div><div class="eyebrow" id="mission-number">ЗАДАНИЕ 1 ИЗ 3</div><h2 id="mission-title" tabindex="-1">Завтрак дома</h2></div>
+          <div class="steps" id="steps" aria-label="Прогресс заданий"></div>
+        </div>
+        <p class="mission-copy" id="mission-copy"></p>
+        <div class="shelf-head"><h3>Полка магазина</h3><span id="product-count"></span></div>
+        <div class="products" id="products" aria-label="Товары"></div>
+        <button id="basket-jump" class="outline basket-jump" type="button" hidden>К корзине</button>
+      </section>
+
+      <aside class="checkout" aria-labelledby="checkout-title">
+        <div class="checkout-head"><div class="eyebrow">ЧЕК-ЛИСТ ПОКУПОК</div><h2 id="checkout-title">Ваша корзина</h2></div>
+        <div class="stats">
+          <div><span>Бюджет</span><strong id="budget"></strong></div>
+          <div><span>Время</span><strong id="time"></strong></div>
+          <div><span>Серия</span><strong id="streak"></strong></div>
+        </div>
+        <div class="list">
+          <div class="list-head"><strong>По списку</strong><span id="check-count">0 / 4</span></div>
+          <progress id="progress" value="0" max="4" aria-label="Собрано по списку"></progress>
+          <ul id="requirements"></ul>
+        </div>
+        <div class="bill"><span>Сумма корзины</span><strong id="total">0 ₽</strong></div>
+        <p class="feedback" id="feedback" role="status"></p>
+        <button class="primary" id="action" type="button">Начать задание</button>
+      </aside>
+    </div>
+  </main>
+  <footer class="shell footer"><span>Игровые цены и награды</span></footer>
+
+  <dialog id="rules" aria-labelledby="rules-title">
+    <div class="dialog-head"><h2 id="rules-title">Как играть</h2><form method="dialog"><button class="close" aria-label="Закрыть">×</button></form></div>
+    <ol>
+      <li>Запустите задание. На каждую корзину отведено 60 секунд.</li>
+      <li>Выберите по одному товару для каждой строки списка. Ещё одно нажатие убирает товар.</li>
+      <li>Уложитесь в бюджет и проверьте корзину. Лишний товар сбрасывает серию.</li>
+      <li>За каждый пункт начисляется 100 очков. Остаток бюджета и серия тоже дают очки.</li>
+    </ol>
+    <p>Таймер идёт, пока открыты правила или рекорды.</p>
+    <form method="dialog"><button class="primary">Понятно</button></form>
+  </dialog>
+  <dialog id="records" aria-labelledby="records-title">
+    <div class="dialog-head"><h2 id="records-title">Рекорды</h2><form method="dialog"><button class="close" aria-label="Закрыть">×</button></form></div>
+    <div id="records-body"></div>
+  </dialog>
+  <dialog id="result" aria-labelledby="result-title">
+    <div class="dialog-head"><div class="eyebrow" id="result-label"></div><button class="close" id="result-close" aria-label="Закрыть">×</button></div>
+    <div class="result-icon" id="result-icon" aria-hidden="true"></div>
+    <h2 id="result-title"></h2>
+    <p id="result-copy"></p>
+    <div class="result-stats" id="result-stats"></div>
+    <div class="awards" id="awards"></div>
+    <button class="primary" id="result-action" type="button"></button>
+  </dialog>
+</body>
+</html>
